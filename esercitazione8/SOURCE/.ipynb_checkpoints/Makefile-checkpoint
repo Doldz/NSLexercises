@@ -1,0 +1,17 @@
+CC = g++
+CFLAGS = -Wall -O3 --std=c++14
+AFLAGS = -larmadillo
+
+genetic.exe : genetic.o random.o path.o population.o
+	$(CC) random.o genetic.o path.o population.o -o genetic.exe $(AFLAGS)
+gentic.o : genetic.cpp
+	$(CC) -c genetic.cpp -o genetic.o $(CFLAGS)
+random.o : random.cpp random.h
+	$(CC) -c random.cpp -o random.o $(CFLAGS)
+path.o : path.cpp path.h
+	$(CC) -c path.cpp -o path.o $(CFLAGS)
+population.o : population.cpp population.h
+	$(CC) -c population.cpp -o population.o $(CFLAGS)
+
+clean :
+	rm *.o genetic.exe seed.out
